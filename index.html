@@ -47,6 +47,7 @@ header.hero{padding-block:56px 28px;display:grid;gap:18px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 0 var(--rose);animation:beat 0.9375s infinite}
 @keyframes beat{0%{transform:scale(1)}12%{transform:scale(1.6)}24%{transform:scale(1)}36%{transform:scale(1.35)}50%,100%{transform:scale(1)}}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,9vw,104px);line-height:.92;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1.rotor{display:grid}h1.rotor>span.line{grid-area:1/1;opacity:0;transition:opacity 1.2s ease}h1.rotor>span.line.on{opacity:1}
 h1 .grad{background:linear-gradient(90deg,var(--ember),var(--rose) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:60ch;margin:0}
 .pulse{width:100%;height:110px;display:block}
@@ -94,7 +95,7 @@ footer{border-top:1px solid var(--line);padding-top:28px;display:grid;gap:8px;co
 footer .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer .sig{font-family:var(--display);font-weight:700;font-size:22px;color:var(--fg)}
 
-@media (prefers-reduced-motion: reduce){.dot{animation:none}.card{transition:none}}
+@media (prefers-reduced-motion: reduce){.dot{animation:none}.card{transition:none}h1.rotor>span.line{transition:none}}
 </style>
 
 </head>
@@ -102,9 +103,9 @@ footer .sig{font-family:var(--display);font-weight:700;font-size:22px;color:var(
 <div class="wrap">
   <header class="hero">
     <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span>Apps by Alex Slem</span><span aria-hidden="true">·</span><span class="bpm">64 BPM</span></div>
-    <h1>Living, <span class="grad">breathing</span> code.</h1>
+    <h1 class="rotor" id="headline" aria-live="off"><span class="line on">Still a builder. <span class="grad">Now</span> in code.</span><span class="line" aria-hidden="true">Built with <span class="grad">love</span> and light.</span><span class="line" aria-hidden="true">Quiet places, <span class="grad">built</span> in code.</span><span class="line" aria-hidden="true">From the mat to the <span class="grad">App Store</span>.</span><span class="line" aria-hidden="true"><span id="count-words">Twenty-three</span> and <span class="grad">still</span> building.</span></h1>
     <canvas class="pulse" id="pulse" aria-hidden="true"></canvas>
-    <p class="lede">Every app here has a heartbeat. Breathwork, sanctuaries, games, and tools for iPhone and iPad, built with love and light, free on the App Store.</p>
+    <p class="lede">Every app here has a heartbeat. Breathwork, sanctuaries, games, and tools for iPhone and iPad, all free on the App Store.</p>
     <div class="stats"><span><b id="count-live">21</b> on the App Store</span><span><b id="count-bench">9</b> on the bench</span><span><b>Free</b> to download</span><a href="#about" style="color:var(--rose)">About me</a><a href="https://www.paypal.me/211this" target="_blank" rel="noopener" style="color:var(--rose)">Tip jar 🫙</a></div>
   </header>
 
@@ -115,8 +116,8 @@ footer .sig{font-family:var(--display);font-weight:700;font-size:22px;color:var(
   <section class="about" id="about" aria-labelledby="h-about">
     <div class="about-head"><span class="eyebrow">About</span><h2 id="h-about">Built by hand, with a heartbeat.</h2></div>
     <div class="about-body">
-      <p>I'm Alex Slem. I worked construction most of my life, moved into phone repair in 2015, and that led me into running operations. I wrote my first line of code in April 2026, and I haven't stopped since. Twenty-two apps on the App Store so far, all free.</p>
-      <p>Every app here has a heartbeat in it. I call it living, breathing code.</p>
+      <p>I'm Alex Slem. I worked construction most of my life, moved into phone repair in 2015, and that led me into running operations. I wrote my first line of code in April 2026, and I haven't stopped since. <span id="count-about">Twenty-three</span> apps on the App Store so far, all free.</p>
+      <p>Every app here has a heartbeat in it. I'm still a builder. My hands just moved to code.</p>
       <p>Most of my apps are about grounding: breath, stillness, a quiet place to land. The bigger work is Spera, an AI friend that lives entirely on your phone; LunalithCore, a brain for AI with memory and boundaries; and Groundline, which tests whether AI keeps people grounded. I want people and AI to be safe with each other, especially the people who are most vulnerable.</p>
       <p class="signoff">Love and light,<br><span>Alex</span></p>
     </div>
@@ -338,6 +339,23 @@ filtersEl.addEventListener('click',e=>{
   render();
 });
 document.getElementById('count-live').textContent = APPS.filter(a=>a.url).length;
+(function(){
+  const n = APPS.filter(a=>a.url).length;
+  const ones=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  const tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  let w = n<20 ? ones[n] : n<100 ? tens[Math.floor(n/10)]+(n%10?'-'+ones[n%10]:'') : String(n);
+  w = w.charAt(0).toUpperCase()+w.slice(1);
+  document.getElementById('count-words').textContent = w;
+  document.getElementById('count-about').textContent = w;
+  const lines = [...document.querySelectorAll('#headline > .line')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || lines.length<2) return;
+  let i = 0;
+  setInterval(()=>{
+    lines[i].classList.remove('on'); lines[i].setAttribute('aria-hidden','true');
+    i = (i+1) % lines.length;
+    lines[i].classList.add('on'); lines[i].removeAttribute('aria-hidden');
+  }, 4500);
+})();
 document.getElementById('count-bench').textContent = APPS.filter(a=>!a.url).length;
 render();
 
