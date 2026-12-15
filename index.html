@@ -54,6 +54,26 @@ h1 .grad{background:linear-gradient(90deg,var(--ember),var(--rose) 55%,var(--gol
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);font-size:13px;color:var(--muted)}
 .stats b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
 
+/* The Sparky Series */
+.series{margin:8px 0 36px;padding:24px;border-radius:22px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--gold) 14%,var(--surface)),var(--surface) 60%);display:grid;grid-template-columns:auto 1fr;gap:18px 22px;align-items:center}
+.series-face{width:120px;height:120px;border-radius:28px;object-fit:cover;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 50%,transparent),0 8px 34px color-mix(in srgb,var(--gold) 35%,transparent)}
+.series-text{display:grid;gap:8px}
+.series .eyebrow{color:var(--gold)}
+.series .spark{margin-right:2px}
+.series h2{font-size:clamp(26px,3.8vw,38px)}
+.series p{margin:0;color:var(--muted);max-width:62ch}
+.series-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.sp-tile{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s}
+.sp-tile:hover{border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.sp-tile img{width:44px;height:44px;border-radius:11px;flex:none;object-fit:cover}
+.sp-tile b{display:block;font:600 15px var(--body);color:var(--fg)}
+.sp-tile span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.sp-tile .soon{color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.series-next{grid-column:1/-1;font-family:var(--mono);font-size:13px}
+.series-next b{color:var(--gold);font-weight:500}
+.with-sparky{display:inline-block;margin-top:4px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:560px){.series{grid-template-columns:1fr;padding:20px}.series-face{width:88px;height:88px;border-radius:22px}}
+
 /* Filters */
 nav.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:28px}
 .chip{font:500 14px var(--body);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
@@ -109,6 +129,17 @@ footer .sig{font-family:var(--display);font-weight:700;font-size:22px;color:var(
     <p class="lede">Every app here has a heartbeat. Breathwork, sanctuaries, games, and tools for iPhone and iPad, all free on the App Store.</p>
     <div class="stats"><span><b id="count-live">21</b> on the App Store</span><span><b id="count-bench">9</b> on the bench</span><span><b>Free</b> to download</span><a href="#about" style="color:var(--rose)">About me</a><a href="https://www.paypal.me/211this" target="_blank" rel="noopener" style="color:var(--rose)">Tip jar 🫙</a></div>
   </header>
+
+  <section class="series" id="sparky" aria-labelledby="h-sparky">
+    <img class="series-face" src="icons/sparky-app.jpg" alt="Sparky" width="120" height="120">
+    <div class="series-text">
+      <span class="eyebrow"><span class="spark" aria-hidden="true">✦</span>The Sparky Series</span>
+      <h2 id="h-sparky">A little light in every app.</h2>
+      <p>Sparky lives inside my apps, ready to help. Same face everywhere, a different outfit for every job. She runs on Apple Intelligence right on your device, so nothing you ask her ever leaves your phone.</p>
+    </div>
+    <div class="series-row" id="series-row"></div>
+    <p class="series-next">Coming next: <b>Sparky</b>, the app that's all her.</p>
+  </section>
 
   <nav class="filters" id="filters" aria-label="Filter apps"></nav>
 
@@ -189,7 +220,7 @@ const APPS = [
    blurb:'A digital sanctuary that shows your live heart rate while you flow, then keeps a private record of your practice.',
    feats:['Live heart rate that moves with you','Session history stored only on your device','4-4-8 breathing built in'],
    url:'https://apps.apple.com/us/app/intuition-alignment-yoga/id6770114713'},
-  {g:'breath', name:'Open Flow', img:'icons/open-flow.jpg', sub:'Yoga that\'s free, all of it, forever', cat:'Health & Fitness', icon:'flow', hue:'#ff8f80',
+  {g:'breath', name:'Open Flow', sp:'live', spJob:'Builds you a flow from what you ask for, like twenty minutes for tight hips.', img:'icons/open-flow.jpg', sub:'Yoga that\'s free, all of it, forever', cat:'Health & Fitness', icon:'flow', hue:'#ff8f80',
    blurb:'The yoga app I always wanted. Most yoga apps cost a lot, their animations are stiff, and they\'re hard to use. Open Flow is free with no account and no ads, and one glowing figure on a mat moves through every pose with your breath.',
    feats:['Three taps to start: how long, how you feel, begin','24 poses, a pose library and your own custom flows','A journal after each session: "What came up on the mat?"'],
    url:'https://apps.apple.com/us/app/openflowing/id6823622287'},
@@ -224,7 +255,7 @@ const APPS = [
    feats:['Simple and hard to put down','Reflex-based arcade action','A tiny 1.6 MB download'],
    url:'https://apps.apple.com/us/app/punch-a-jerk/id6762571904'},
 
-  {g:'tools', name:'Obsidian Sounds', img:'icons/obsidian-sounds.jpg', sub:'Obsidian Vessel', cat:'Music', icon:'wave', hue:'#7f6cff',
+  {g:'tools', name:'Obsidian Sounds', sp:'live', spJob:'Answers questions about your music, in the app, with Siri and in CarPlay.', img:'icons/obsidian-sounds.jpg', sub:'Obsidian Vessel', cat:'Music', icon:'wave', hue:'#7f6cff',
    blurb:'Your own music library, with no feeds and no recommendations, grounded with haptics for focus and meditation.',
    feats:['Somatic Alchemy Engine','Steady Builder focus mode','A secret geometry game hidden in the icons'],
    url:'https://apps.apple.com/us/app/obsidian-sounds/id6762522710'},
@@ -237,7 +268,7 @@ const APPS = [
    feats:['Live room mesh with RealityKit','Proximity HUD for distances','Record scans locally'],
    url:'https://apps.apple.com/us/app/the-obsidian-echo/id6762069395'},
 
-  {g:'spirit', name:'Sparky\'s Studio', img:'icons/sparkys-studio.jpg', sub:'Watch paintings come to life', cat:'Graphics & Design', icon:'spark', hue:'#e8b05c',
+  {g:'spirit', name:'Sparky\'s Studio', sp:'live', spJob:'Paints something for your mood and tells you how she made it.', img:'icons/sparkys-studio.jpg', sub:'Watch paintings come to life', cat:'Graphics & Design', icon:'spark', hue:'#e8b05c',
    blurb:'A little gallery where every painting paints itself in front of you, stroke by stroke, each with its story and the mistakes along the way. Bring a photo and watch it painted, open the Live Window for a quiet yard under your own sky, and come sit on the porch, where a light comes on for every night you show up. On iPhone, iPad and Mac.',
    feats:['Paintings that paint themselves while you watch, with How I Made It step by step','Your Photo: bring a picture and watch the brushes paint it','The Porch: leave what\'s on your mind; it stays on your device'], url:'https://apps.apple.com/app/id6837722614'},
   {g:'now', name:'Sparky - Get to Know Your AI', img:'icons/sparky-app.jpg', sub:'A notebook you and your AI keep together', cat:'Lifestyle', icon:'book', hue:'#e8b05c',
@@ -253,7 +284,7 @@ const APPS = [
    blurb:'7 AM, and every sock in the house is gone. Bandit took them: small, black and gray, fast as a shadow, and not sorry. Search the whole house before Mommy gets home at 2, from the laundry room to the backyard. Open the dryer, check the fridge, crawl under the bed, and catch her when she runs off with one out of your bag.',
    feats:['Seven rooms to search, from the laundry room to the backyard','A boss fight on the couch for the gold Lost Sock, with a lawyer bear','No ads, no sign-in, nothing collected'],
    url:'https://apps.apple.com/us/app/sockhunt/id6847105762'},
-  {g:'tools', name:'Dance Mom\'s ✓', img:'icons/dance-moms.jpg', sub:'Every bag, costume and call time in one place', cat:'Lifestyle', icon:'check', hue:'#ff3d99',
+  {g:'tools', name:'Dance Mom\'s ✓', sp:'live', spJob:'Tells you what\'s still not packed before the next competition.', img:'icons/dance-moms.jpg', sub:'Every bag, costume and call time in one place', cat:'Lifestyle', icon:'check', hue:'#ff3d99',
    blurb:'For the mom running the whole show. Packing checklists for the dance bag, comp day and the emergency kit, every routine with its costume, shoes, hair, makeup and a photo of the full look, and a countdown to the next competition with the lineup in order. Pull dance events straight from your calendar, bring lists over from Notes, and ask it "what\'s still not packed?"',
    feats:['Checklists with class-night packing reminders and one-tap reset','Routines and costumes with photos, for one dancer or several','Calendar sync and an Apple Intelligence question box, all on your phone'],
    url:'https://apps.apple.com/us/app/dance-moms-checklist/id6846573678'},
@@ -277,11 +308,11 @@ const APPS = [
    feats:['Nine playable rooms of light and sound','Everything tuned to one gentle scale','Every sound synthesized in code'],
    url:'https://apps.apple.com/app/id6825361672'},
 
-  {g:'tools', name:'Loud & Holy', img:'icons/loud-and-holy.jpg', sub:'Gothic jukebox for your music', cat:'Music', icon:'record', hue:'#e0475f',
+  {g:'tools', name:'Loud & Holy', sp:'soon', spJob:'Spins your music and tells you why each song fits.', img:'icons/loud-and-holy.jpg', sub:'Gothic jukebox for your music', cat:'Music', icon:'record', hue:'#e0475f',
    blurb:'Your music library as a jukebox you can walk into. Four gothic cabinets with thorned vines that pulse on the beat, the cover of whatever\'s playing in the heart of it, and two dancers beside it. Turn DOOM for the heavy records, HEART for the songs you keep coming back to, or dig through the crate cover by cover.',
    feats:['Four cabinets: Classic, Coffin, Amp Stack and Cathedral','DOOM and HEART knobs, a crate of your albums and playlists, a tonearm you can drag','Plays your own library; nothing leaves your phone'],
    url:'https://apps.apple.com/us/app/loudandholy/id6837456666'},
-  {g:'tools', name:'Run It', img:'icons/run-it.jpg', sub:'A rehearsal book for dancers', cat:'Music', icon:'dance', hue:'#ff9a6b',
+  {g:'tools', name:'Run It', sp:'soon', spJob:'Turns rehearsal notes into what to work on tonight.', img:'icons/run-it.jpg', sub:'A rehearsal book for dancers', cat:'Music', icon:'dance', hue:'#ff9a6b',
    blurb:'Built for a dancer. Run It counts the song in eights, lines up every filmed run with the music, and puts a frame on every count that matters.',
    feats:['Her song mapped into parts, eights, hits and stops','Frames labeled by count, like "B · 8-count 3 · 5"','Corrections pinned to the exact count, shared with the teacher through iCloud'], 
    url:'https://apps.apple.com/us/app/run-it/id6818797580'},
@@ -304,6 +335,9 @@ const APPS = [
    feats:['Multi-turn scenarios scored on a rubric','Compares models bare and wrapped in Lunalith','Built to protect people who are vulnerable to AI'], status:'In progress'}
 ];
 
+// Dec 15: the Sparky Series, in Red's order
+const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It'];
+
 const groupsEl = document.getElementById('groups');
 const filtersEl = document.getElementById('filters');
 let active = 'all';
@@ -320,7 +354,7 @@ function card(a){
   return `<article class="card" style="--hue:${a.hue}">
     <div class="card-top">
       ${a.img ? `<img class="appicon" src="${a.img}" alt="" width="56" height="56" loading="lazy">` : `<div class="glyph" aria-hidden="true"><svg viewBox="0 0 30 30">${ICONS[a.icon]}</svg></div>`}
-      <div style="min-width:0"><h3>${esc(a.name)}</h3><p class="sub">${esc(a.sub)}</p></div>
+      <div style="min-width:0"><h3>${esc(a.name)}</h3><p class="sub">${esc(a.sub)}</p>${a.sp ? `<span class="with-sparky">✦ with Sparky${a.sp==='soon'?' · next update':''}</span>` : ''}</div>
     </div>
     <p class="blurb">${esc(a.blurb)}</p>
     <ul>${a.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
@@ -329,8 +363,12 @@ function card(a){
 }
 
 function render(){
-  const chips = [{id:'all',name:'All apps',n:APPS.length}].concat(GROUPS.map(g=>({id:g.id,name:g.name,n:APPS.filter(a=>a.g===g.id).length})));
+  const chips = [{id:'all',name:'All apps',n:APPS.length},{id:'sparky',name:'✦ Sparky Series',n:APPS.filter(a=>a.sp).length}].concat(GROUPS.map(g=>({id:g.id,name:g.name,n:APPS.filter(a=>a.g===g.id).length})));
   filtersEl.innerHTML = chips.map(c=>`<button class="chip" id="chip-${c.id}" aria-pressed="${c.id===active}" data-id="${c.id}">${esc(c.name)}<span class="n">${c.n}</span></button>`).join('');
+  if (active==='sparky') {
+    groupsEl.innerHTML = `<section class="group" aria-labelledby="h-sp"><div class="group-head"><h2 id="h-sp">The Sparky Series</h2><p>Every app where Sparky lives, each with her own job.</p></div><div class="grid">${SERIES.map(n=>APPS.find(x=>x.name===n)).filter(Boolean).map(card).join('')}</div></section>`;
+    return;
+  }
   groupsEl.innerHTML = GROUPS.filter(g=>active==='all'||g.id===active).map(g=>`
     <section class="group" aria-labelledby="h-${g.id}">
       <div class="group-head"><h2 id="h-${g.id}">${esc(g.name)}</h2><p>${esc(g.note)}</p></div>
@@ -362,6 +400,10 @@ document.getElementById('count-live').textContent = APPS.filter(a=>a.url).length
 })();
 document.getElementById('count-bench').textContent = APPS.filter(a=>!a.url).length;
 render();
+
+/* The Sparky Series row */
+document.getElementById('series-row').innerHTML = SERIES.map(n=>APPS.find(a=>a.name===n)).filter(Boolean).map(a=>
+  `<a class="sp-tile" href="${a.url}" target="_blank" rel="noopener"><img src="${a.img}" alt="" width="44" height="44" loading="lazy"><div><b>${esc(a.name)}</b><span>${esc(a.spJob)}</span>${a.sp==='soon'?'<span class="soon">Arriving next update</span>':''}</div></a>`).join('');
 
 /* Heartbeat line at 64 BPM */
 (function(){
