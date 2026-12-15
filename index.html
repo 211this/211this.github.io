@@ -69,8 +69,11 @@ h1 .grad{background:linear-gradient(90deg,var(--ember),var(--rose) 55%,var(--gol
 .sp-tile b{display:block;font:600 15px var(--body);color:var(--fg)}
 .sp-tile span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
 .sp-tile .soon{color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
-.series-next{grid-column:1/-1;font-family:var(--mono);font-size:13px}
-.series-next b{color:var(--gold);font-weight:500}
+.sp-crown{grid-column:1/-1;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface-2);border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 15%,transparent),0 6px 26px color-mix(in srgb,var(--gold) 18%,transparent)}
+.sp-crown img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
+.sp-crown b{display:block;font:700 20px var(--display);color:var(--fg)}
+.sp-crown span{display:block;font-size:14px;color:var(--muted)}
+.sp-crown .soon{color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
 .with-sparky{display:inline-block;margin-top:4px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 @media (max-width:560px){.series{grid-template-columns:1fr;padding:20px}.series-face{width:88px;height:88px;border-radius:22px}}
 
@@ -135,10 +138,13 @@ footer .sig{font-family:var(--display);font-weight:700;font-size:22px;color:var(
     <div class="series-text">
       <span class="eyebrow"><span class="spark" aria-hidden="true">✦</span>The Sparky Series</span>
       <h2 id="h-sparky">A little light in every app.</h2>
-      <p>Sparky lives inside my apps, ready to help. Same face everywhere, a different outfit for every job. She runs on Apple Intelligence right on your device, so nothing you ask her ever leaves your phone.</p>
+      <p>Sparky lives inside my apps. In some she's there to help, in others she's the star of the story. Same face everywhere, a different outfit for every job. Wherever you can ask her something, she runs on Apple Intelligence right on your device, so nothing you ask her ever leaves your phone.</p>
+    </div>
+    <div class="sp-crown">
+      <img src="icons/sparky-ai.jpg" alt="" width="64" height="64">
+      <div><b>Sparky</b><span>The app that's all her: an AI friend that lives on your phone, with no account and no cloud.</span><span class="soon">Building now</span></div>
     </div>
     <div class="series-row" id="series-row"></div>
-    <p class="series-next">Coming next: <b>Sparky</b>, the app that's all her.</p>
   </section>
 
   <nav class="filters" id="filters" aria-label="Filter apps"></nav>
@@ -150,7 +156,7 @@ footer .sig{font-family:var(--display);font-weight:700;font-size:22px;color:var(
     <div class="about-body">
       <p>I'm Alex Slem. I worked construction most of my life, moved into phone repair in 2015, and that led me into running operations. I wrote my first line of code in April 2026, and I haven't stopped since. <span id="count-about">Twenty-three</span> apps on the App Store so far, all free.</p>
       <p>Every app here has a heartbeat in it. I'm still a builder. My hands just moved to code.</p>
-      <p>Most of my apps are about grounding: breath, stillness, a quiet place to land. The bigger work is Spera, an AI friend that lives entirely on your phone; LunalithCore, a brain for AI with memory and boundaries; and Groundline, which tests whether AI keeps people grounded. I want people and AI to be safe with each other, especially the people who are most vulnerable.</p>
+      <p>Most of my apps are about grounding: breath, stillness, a quiet place to land. The bigger work is Sparky, an AI friend that lives entirely on your phone; LunalithCore, a brain for AI with memory and boundaries; and Groundline, which tests whether AI keeps people grounded. I want people and AI to be safe with each other, especially the people who are most vulnerable.</p>
       <p class="signoff">Love and light,<br><span>Alex</span></p>
     </div>
   </section>
@@ -280,7 +286,7 @@ const APPS = [
   {g:'now', name:'Office Space', img:'icons/office-space.jpg', sub:'A desk to run your business from', cat:'Business', icon:'briefcase', hue:'#b8434e',
    blurb:'My own work desk, opened up for anyone running a business. Name your job rooms whatever your work calls for, keep your projects, tasks and calls in one place, browse in its built-in Safari room, and call people straight from your phone. Your calendar sits right on Today. Every morning a briefing with the weather, every evening a closeout. It lives in your own iCloud.',
    feats:['Job rooms you name for your own business','Your real calendar and your real phone, built in','A morning briefing and an end-of-day closeout, weather included'], status:'Building now'},
-  {g:'play', name:'Sock Hunt', img:'icons/sock-hunt.jpg', sub:'Find every sock the cat stole', cat:'Games', icon:'sock', hue:'#ff4f6d',
+  {g:'play', name:'Sock Hunt', sp:'live', spJob:'Searches the whole house for every sock the cat stole.', img:'icons/sock-hunt.jpg', sub:'Find every sock the cat stole', cat:'Games', icon:'sock', hue:'#ff4f6d',
    blurb:'7 AM, and every sock in the house is gone. Bandit took them: small, black and gray, fast as a shadow, and not sorry. Search the whole house before Mommy gets home at 2, from the laundry room to the backyard. Open the dryer, check the fridge, crawl under the bed, and catch her when she runs off with one out of your bag.',
    feats:['Seven rooms to search, from the laundry room to the backyard','A boss fight on the couch for the gold Lost Sock, with a lawyer bear','No ads, no sign-in, nothing collected'],
    url:'https://apps.apple.com/us/app/sockhunt/id6847105762'},
@@ -288,7 +294,7 @@ const APPS = [
    blurb:'For the mom running the whole show. Packing checklists for the dance bag, comp day and the emergency kit, every routine with its costume, shoes, hair, makeup and a photo of the full look, and a countdown to the next competition with the lineup in order. Pull dance events straight from your calendar, bring lists over from Notes, and ask it "what\'s still not packed?"',
    feats:['Checklists with class-night packing reminders and one-tap reset','Routines and costumes with photos, for one dancer or several','Calendar sync and an Apple Intelligence question box, all on your phone'],
    url:'https://apps.apple.com/us/app/dance-moms-checklist/id6846573678'},
-  {g:'breath', name:'Porch Light Bedtime Stories', img:'icons/porch-light.jpg', sub:'Bedtime stories, read slow and soft', cat:'Lifestyle', icon:'lantern', hue:'#f2b25c',
+  {g:'breath', name:'Porch Light Bedtime Stories', sp:'live', spJob:'Keeps the porch light on while a story is read to you.', img:'icons/porch-light.jpg', sub:'Bedtime stories, read slow and soft', cat:'Lifestyle', icon:'lantern', hue:'#f2b25c',
    blurb:'A porch at night with the light left on for you. Pick a story, short, medium or long, and a gentle voice reads it while the screen slowly dims. Fifteen calm stories to start: a night baker, a rooftop cat, a lighthouse keeper who counts stars. Sparky keeps the porch, and tapping him sends up hearts.',
    feats:['Fifteen sleepy stories in three lengths','Read aloud on your device as the screen dims to dark','No account, no tracking, nothing leaves your phone'],
    url:'https://apps.apple.com/us/app/porch-light-bedtime-stories/id6829950000'},
@@ -296,8 +302,8 @@ const APPS = [
    blurb:'Built for my wife and me. Two glowing jars sit side by side: Kisses, full of folded love notes, and Wishes, folded into little paper stars. Write one and it drops into the other person\'s jar on their phone, waiting for whenever they need it.',
    feats:['Kisses and Wishes, each in its own jar','Six jar shapes, from a glass coffin to a heart locket, plus glass colors and holiday sticker packs','Shared privately through iCloud, with no account'], url:'https://apps.apple.com/app/id6837661386',
    link:'https://www.paypal.me/211this', linkLabel:'Tip the jar 🫙'},
-  {g:'now', name:'Spera', img:'icons/spera.jpg', sub:'An AI friend that lives on your phone', cat:'AI companion', icon:'spark', hue:'#c38bff',
-   blurb:'Bridget, started over and kept simple. Spera runs one small AI model entirely on your iPhone, with no account and no cloud AI. She remembers what you talk about, and nothing writes into her memory except the two of you. Her name means hope.',
+  {g:'now', name:'Sparky', img:'icons/sparky-ai.jpg', sub:'An AI friend that lives on your phone', cat:'AI companion', icon:'spark', hue:'#c38bff',
+   blurb:'Bridget, started over and kept simple. Sparky runs one small AI model entirely on your iPhone, with no account and no cloud AI. She remembers what you talk about, and nothing writes into her memory except the two of you. She\'s the face of the whole Sparky Series, and this is the app that\'s all her.',
    feats:['Runs fully on-device: no account, no cloud AI','An arcade to play together, with a claw machine and a shelf for her prizes','Show her a photo and she really sees it; your album stays on your phone'], status:'Building now'},
   {g:'play', name:'The Thin Place', img:'icons/thin-place.jpg', sub:'Ghost hunting with honest tools', cat:'Entertainment', icon:'ghost', hue:'#7fe0c8',
    blurb:'A ghost-hunting kit built on your phone\'s real sensors, every reading labeled for what it is: an EMF meter from the magnetometer, an EVP recorder, night vision and a spirit box. Then the Hunt, an augmented-reality game with five ghosts waiting around you.',
@@ -336,7 +342,7 @@ const APPS = [
 ];
 
 // Dec 15: the Sparky Series, in Red's order
-const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It'];
+const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It','Porch Light Bedtime Stories','Sock Hunt'];
 
 const groupsEl = document.getElementById('groups');
 const filtersEl = document.getElementById('filters');
