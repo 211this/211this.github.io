@@ -280,9 +280,9 @@ const APPS = [
   {g:'now', name:'Sparky - Get to Know Your AI', img:'icons/sparky-app.jpg', sub:'A notebook you and your AI keep together', cat:'Lifestyle', icon:'book', hue:'#e8b05c',
    blurb:'Bring any AI you like. Sparky gives it a notebook that lives in a folder you choose, in plain files you can read, change or delete, so you always know what your AI knows about you. Light the lamp with one line a day, and a paper lantern goes up on your string. Your AI reads your notebook at the start of a session and leaves its own note at the end. Every page of it is yours.',
    feats:['Your AI\'s memory is plain files you own: read it, change it, delete it','One line a day lights the lamp; a lantern goes up for every night you show up','Ground: your real people come first, every session'], status:'Testing now'},
-  {g:'now', name:'On the Mat', img:'icons/on-the-mat.jpg', sub:'Lie down and let Sparky guide you', cat:'Health & Fitness', icon:'lotus', hue:'#9b7bff',
+  {g:'bench', name:'On the Mat', sp:'review', spJob:'Talks you down into rest, and makes you a new meditation from what you need.', img:'icons/on-the-mat.jpg', sub:'Lie down and let Sparky guide you', cat:'Health & Fitness', icon:'lotus', hue:'#9b7bff',
    blurb:'Guided meditation for the end of a long day. Lie down, press Begin, and Sparky\'s calm voice walks you into rest, with soft rain or ocean underneath. Pick one of hers, or tell her what you need in your own words and she puts together a new one from more than a thousand lines written by hand.',
-   feats:['Tell Sparky what you need: five, ten or fifteen minutes, made just for you','Rain or ocean under her voice, and it keeps going with the screen locked','No account, no ads, nothing you type leaves your phone'], status:'Coming soon'},
+   feats:['Tell Sparky what you need: five, ten or fifteen minutes, made just for you','Rain or ocean under her voice, and it keeps going with the screen locked','No account, no ads, nothing you type leaves your phone'], status:'In review at the App Store'},
   {g:'now', name:'SP Desk', img:'icons/sp-desk.jpg', sub:'A live work desk for a field crew', cat:'Productivity', icon:'lamp', hue:'#c9a24b',
    blurb:'Built for running my crew. One desk for the day\'s work: projects, tasks, contracts, a call list, an issue log and a notepad, with paper lists you snap and turn into checklists. The Live room shows what every guy is working on right now, with name tabs, their schedule and a team chat that pushes to every Mac. Invite only, and it lives in your own iCloud.',
    feats:['Live room: each person\'s board, status, schedule and chat, with push notifications','Crew calendars, a crew map and name tabs to flip between your guys','Projects with contracts, files, calls and resolutions tied to each job'], status:'Testing with my crew'},
@@ -345,7 +345,7 @@ const APPS = [
 ];
 
 // Dec 15: the Sparky Series, in Red's order
-const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It','Porch Light Bedtime Stories','Sock Hunt'];
+const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It','Porch Light Bedtime Stories','Sock Hunt','On the Mat'];
 
 const groupsEl = document.getElementById('groups');
 const filtersEl = document.getElementById('filters');
@@ -363,7 +363,7 @@ function card(a){
   return `<article class="card" style="--hue:${a.hue}">
     <div class="card-top">
       ${a.img ? `<img class="appicon" src="${a.img}" alt="" width="56" height="56" loading="lazy">` : `<div class="glyph" aria-hidden="true"><svg viewBox="0 0 30 30">${ICONS[a.icon]}</svg></div>`}
-      <div style="min-width:0"><h3>${esc(a.name)}</h3><p class="sub">${esc(a.sub)}</p>${a.sp ? `<span class="with-sparky">✦ with Sparky${a.sp==='soon'?' · next update':''}</span>` : ''}</div>
+      <div style="min-width:0"><h3>${esc(a.name)}</h3><p class="sub">${esc(a.sub)}</p>${a.sp ? `<span class="with-sparky">✦ with Sparky${a.sp==='soon'?' · next update':''}${a.sp==='review'?' · in review':''}</span>` : ''}</div>
     </div>
     <p class="blurb">${esc(a.blurb)}</p>
     <ul>${a.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
@@ -412,7 +412,7 @@ render();
 
 /* The Sparky Series row */
 document.getElementById('series-row').innerHTML = SERIES.map(n=>APPS.find(a=>a.name===n)).filter(Boolean).map(a=>
-  `<a class="sp-tile" href="${a.url}" target="_blank" rel="noopener"><img src="${a.img}" alt="" width="44" height="44" loading="lazy"><div><b>${esc(a.name)}</b><span>${esc(a.spJob)}</span>${a.sp==='soon'?'<span class="soon">Arriving next update</span>':''}</div></a>`).join('');
+  `<a class="sp-tile" href="${a.url||'support.html#on-the-mat'}" target="_blank" rel="noopener"><img src="${a.img}" alt="" width="44" height="44" loading="lazy"><div><b>${esc(a.name)}</b><span>${esc(a.spJob)}</span>${a.sp==='soon'?'<span class="soon">Arriving next update</span>':''}${a.sp==='review'?'<span class="soon">In review</span>':''}</div></a>`).join('');
 
 /* Heartbeat line at 64 BPM */
 (function(){
