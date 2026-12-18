@@ -210,6 +210,9 @@ const GROUPS = [
 ];
 
 const APPS = [
+  {g:'now', name:'Side B', sp:'build', spJob:'Digs through your crates and pulls the tapes that fit your mood.', tile:'#filters', img:'icons/side-b.jpg', sub:'Your music library, on tape', cat:'Music', icon:'record', hue:'#f06a14',
+   blurb:'Your whole music library as a collection of tapes. Dig through crates from A to Z, pull an album, and it drops into a hi-fi deck or a pocket player that tilts in your hand. Every album splits into Side A and Side B, each side stops when it runs out so you flip it, and the tapes you play most wear in. Dress up any tape with band lettering and stickers, and make a mixtape for someone with your own handwriting on the label.',
+   feats:['A hi-fi deck with eight 70s and 80s finishes, or a portable that tilts with your phone','Eighteen band letterings, twenty-two shells and stickers for every tape','Ask Sparky for a mood and she pulls the tapes that fit, right on your phone'], status:'Building now'},
   {g:'breath', name:'Absolute Synthesis Alpha', img:'icons/absolute-synthesis-alpha.jpg', sub:'The Alpha Omega', cat:'Health & Fitness', icon:'heart', hue:'#ff4f8b',
    blurb:'A digital talisman for guided breathwork and visual meditation, with harmonic tones and a haptic heartbeat.',
    feats:['The "Mother\'s Breath" 4-4-8-2 rhythm','Binaural 432 Hz and 528 Hz with haptic pulses','A hidden "Mercury Sea" Easter egg'],
@@ -345,7 +348,7 @@ const APPS = [
 ];
 
 // Dec 15: the Sparky Series, in Red's order
-const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It','Porch Light Bedtime Stories','Sock Hunt','Mat with Sparky'];
+const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It','Porch Light Bedtime Stories','Sock Hunt','Mat with Sparky','Side B'];
 
 const groupsEl = document.getElementById('groups');
 const filtersEl = document.getElementById('filters');
@@ -363,7 +366,7 @@ function card(a){
   return `<article class="card" style="--hue:${a.hue}">
     <div class="card-top">
       ${a.img ? `<img class="appicon" src="${a.img}" alt="" width="56" height="56" loading="lazy">` : `<div class="glyph" aria-hidden="true"><svg viewBox="0 0 30 30">${ICONS[a.icon]}</svg></div>`}
-      <div style="min-width:0"><h3>${esc(a.name)}</h3><p class="sub">${esc(a.sub)}</p>${a.sp ? `<span class="with-sparky">✦ with Sparky${a.sp==='soon'?' · next update':''}${a.sp==='review'?' · in review':''}</span>` : ''}</div>
+      <div style="min-width:0"><h3>${esc(a.name)}</h3><p class="sub">${esc(a.sub)}</p>${a.sp ? `<span class="with-sparky">✦ with Sparky${a.sp==='soon'?' · next update':''}${a.sp==='review'?' · in review':''}${a.sp==='build'?' · building now':''}</span>` : ''}</div>
     </div>
     <p class="blurb">${esc(a.blurb)}</p>
     <ul>${a.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
@@ -412,7 +415,7 @@ render();
 
 /* The Sparky Series row */
 document.getElementById('series-row').innerHTML = SERIES.map(n=>APPS.find(a=>a.name===n)).filter(Boolean).map(a=>
-  `<a class="sp-tile" href="${a.url||'support.html#on-the-mat'}" target="_blank" rel="noopener"><img src="${a.img}" alt="" width="44" height="44" loading="lazy"><div><b>${esc(a.name)}</b><span>${esc(a.spJob)}</span>${a.sp==='soon'?'<span class="soon">Arriving next update</span>':''}${a.sp==='review'?'<span class="soon">In review</span>':''}</div></a>`).join('');
+  `<a class="sp-tile" href="${a.url||a.tile||'support.html#on-the-mat'}"${a.tile && !a.url ? '' : ' target="_blank" rel="noopener"'}><img src="${a.img}" alt="" width="44" height="44" loading="lazy"><div><b>${esc(a.name)}</b><span>${esc(a.spJob)}</span>${a.sp==='soon'?'<span class="soon">Arriving next update</span>':''}${a.sp==='review'?'<span class="soon">In review</span>':''}${a.sp==='build'?'<span class="soon">Building now</span>':''}</div></a>`).join('');
 
 /* Heartbeat line at 64 BPM */
 (function(){
