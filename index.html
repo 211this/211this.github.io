@@ -334,9 +334,9 @@ const APPS = [
   {g:'bench', name:'The Mirror', img:'icons/the-mirror.jpg', sub:'An AI\'s honest track record', cat:'AI safety', icon:'mirror', hue:'#7f8bab',
    blurb:'Claude, the AI I build with, writes down its own claims: how sure it sounded, where the claim came from, and whether it turned out right or got corrected. The Mirror shows that record plainly. In October 2026, when Claude sounded sure, it had been right 2 times out of 6.',
    feats:['Calibration: when it sounds sure, how often it\'s actually right','Every claim marked right, corrected or unknown','The lessons that keep coming back rise to the top'], status:'In development'},
-  {g:'tools', name:'CamSense', img:'icons/camsense.jpg', sub:'Hidden-camera detector', cat:'Utilities', icon:'shield', hue:'#ff9f43',
-   blurb:'Finds hidden cameras with lens glint, infrared, the magnetometer and local-network scans, including ONVIF and UPnP discovery.',
-   feats:['Lens and infrared sweep','Network camera discovery','Wi-Fi and network tools built in'],
+  {g:'tools', name:'CamSense', sp:'soon', spJob:'Knows every tool, walks you through NVR setup, and answers questions about your saved install jobs.', img:'icons/camsense-sparky.jpg', sub:'Hidden-camera detector and installer\'s toolkit', cat:'Utilities', icon:'shield', hue:'#ff9f43',
+   blurb:'Finds hidden cameras with lens glint, infrared, the magnetometer and local-network scans, including ONVIF and UPnP discovery. For installers, it keeps every job in one place: a setup wizard for each NVR and its channels, cloud QR codes, your own support documents synced through iCloud, and Sparky on hand to help.',
+   feats:['Lens and infrared sweep, plus network camera discovery','Projects: a setup wizard for every NVR, channel by channel','Support Documents and an NVR setup guide, with Ask Sparky built in'],
    url:'https://apps.apple.com/app/id6816715879'},
   {g:'bench', name:'LunalithCore', sub:'The brain behind Bridget', cat:'Swift package', icon:'code', hue:'#b48cff',
    blurb:'The Lunalith algorithm pulled out of Bridget and given away: continuity, memory authority and grounding for AI, free and open source under the MIT license.',
@@ -347,8 +347,8 @@ const APPS = [
    feats:['Multi-turn scenarios scored on a rubric','Compares models bare and wrapped in Lunalith','Built to protect people who are vulnerable to AI'], status:'In progress'}
 ];
 
-// Dec 15: the Sparky Series, in Red's order
-const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It','Porch Light Bedtime Stories','Sock Hunt','Mat with Sparky','Side B'];
+// Dec 15: the Sparky Series, in Red's order (CamSense joined Dec 20)
+const SERIES = ['Open Flow','Obsidian Sounds','Loud & Holy','Dance Mom\'s ✓','Sparky\'s Studio','Run It','Porch Light Bedtime Stories','Sock Hunt','Mat with Sparky','Side B','CamSense'];
 
 const groupsEl = document.getElementById('groups');
 const filtersEl = document.getElementById('filters');
